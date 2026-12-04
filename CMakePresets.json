@@ -1,0 +1,41 @@
+{
+  "version": 3,
+
+  "configurePresets": [
+    {
+      "name": "windows-x86_64",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+
+      "environment": {
+        "C_COMPILER": "C:/Dev/clang+llvm-23.1.6-x86_64-pc-windows-msvc/bin/clang.exe",
+        "CXX_COMPILER": "C:/Dev/clang+llvm-23.1.6-x86_64-pc-windows-msvc/bin/clang++.exe"
+      },
+
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_C_COMPILER": "$env{C_COMPILER}",
+        "CMAKE_CXX_COMPILER": "$env{CXX_COMPILER}",
+        "CMAKE_C_STANDARD": "99"
+      }
+    },
+
+    {
+      "name": "debug",
+      "inherits": "windows-x86_64",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+
+    {
+      "name": "release",
+      "inherits": "windows-x86_64",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ]
+}
