@@ -3,6 +3,7 @@
 #include <glad/glad.h>
 #include <stdlib.h>
 #include <string.h>
+#include "events/handler.h"
 #include "log.h"
 #include "tung/defines.h"
 #include "tung/renderer.h"
@@ -45,6 +46,12 @@ tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
 
     window->isOpen = true;
     window->renderer = tung_RendererCreate(window->handle);
+
+    // register callbacks
+    glfwSetWindowCloseCallback(window->handle, tung_Callback_WindowClose);
+    glfwSetKeyCallback(window->handle, tung_Callback_Key);
+    glfwSetWindowPosCallback(window->handle, tung_Callback_WindowPos);
+    glfwSetFramebufferSizeCallback(window->handle, tung_Callback_FramebufferSize);
 
     return window;
 }

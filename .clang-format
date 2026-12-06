@@ -9,3 +9,4 @@ AlignConsecutiveMacros:
 BraceWrapping: {}
 IncludeBlocks: Merge
 IndentCaseLabels: true
+ColumnLimit: 0

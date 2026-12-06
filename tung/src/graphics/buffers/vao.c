@@ -5,6 +5,7 @@ tung_VertexArray tung_VertexArrayCreate() {
     tung_VertexArray vao = {0};
 
     glCreateVertexArrays(1, &vao.id);
+    glBindVertexArray(vao.id);
 
     return vao;
 }

@@ -3,16 +3,10 @@
 
 #include "tung/defines.h"
 
-typedef struct tung_iVertex {
-    i32 x;
-    i32 y;
-    i32 z;
-} tung_iVertex;
-
-typedef struct tung_fVertex {
+typedef struct tung_Vertex {
     f32 x;
     f32 y;
     f32 z;
-} tung_fVertex;
+} tung_Vertex;
 
 #endif  // !TUNG_VERTEX_H

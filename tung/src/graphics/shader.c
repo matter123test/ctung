@@ -20,6 +20,26 @@ string tung_ShaderBasicFragment =
     "FragColor = vec4(1.0, 1.0, 0.0, 1.0);\n"
     "}";
 
+string tung_ShaderBasicColoredVertex =
+    "#version 330 core\n"
+    "layout (location = 0) in vec3 aPos;\n"
+    "layout (location = 1) in vec3 aColor;"
+    "out vec3 color;\n"
+    "void main()\n"
+    "{"
+    "color = aColor;\n"
+    "gl_Position = vec4(aPos, 1.0);\n"
+    "}";
+
+string tung_ShaderBasicColoredFragment =
+    "#version 330 core\n"
+    "out vec4 FragColor;\n"
+    "in vec3 color;\n"
+    "void main()"
+    "{"
+    "FragColor = vec4(color, 1.0);\n"
+    "}";
+
 tung_Shader tung_ShaderCreate(string const vertex, string const fragment) {
     tung_Shader shader = {0};
 

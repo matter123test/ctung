@@ -6,13 +6,13 @@
 #include "vertex.h"
 
 typedef struct tung_Mesh {
-    tung_fVertex*     vertices;
+    tung_Vertex*     vertices;
     u32               vertexCount;
     tung_VertexArray  vao;
     tung_VertexBuffer vbo;
 } tung_Mesh;
 
-tung_Mesh* tung_MeshCreate(tung_fVertex* vertices, u32 vertexCount);
+tung_Mesh* tung_MeshCreate(tung_Vertex* vertices, u32 vertexCount);
 void       tung_MeshDestroy(tung_Mesh* mesh);
 void       tung_MeshDraw(tung_Mesh* mesh);
 

@@ -31,4 +31,7 @@ static GLuint tung_ShaderCompile(string const    source,
 extern string tung_ShaderBasicVertex;
 extern string tung_ShaderBasicFragment;
 
+extern string tung_ShaderBasicColoredVertex;
+extern string tung_ShaderBasicColoredFragment;
+
 #endif  // !TUNG_SHADER_H
