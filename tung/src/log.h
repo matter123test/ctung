@@ -13,9 +13,9 @@
 
 #else
 
-#define LOG_INFO(x, ...)
-#define LOG_ERR_FUNC(x)
-#define LOG_ERR(x)
+#define LOG_INFO(x, ...) ;
+#define LOG_ERR_FUNC(x)  ;
+#define LOG_ERR(x, ...)  ;
 
 #endif  // !_DEBUG
 

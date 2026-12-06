@@ -3,12 +3,12 @@
 #include <glad/glad.h>
 #include <stdlib.h>
 #include <string.h>
-#include "graphics/shader.h"
+#include "tung/graphics/shader.h"
 #include "log.h"
 #include "tung/window.h"
 
 typedef struct tung_Renderer {
-    tung_Shader defaultShader;
+    // tung_Shader defaultShader;
 } tung_Renderer;
 
 tung_Renderer* tung_RendererCreate(GLFWwindow* handle) {
@@ -23,7 +23,7 @@ tung_Renderer* tung_RendererCreate(GLFWwindow* handle) {
     }
     LOG_INFO("renderer created");
 
-    tung_RendererLoadBasicShader(renderer);
+    // tung_RendererLoadBasicShader(renderer);
 
     return renderer;
 }
@@ -31,7 +31,7 @@ tung_Renderer* tung_RendererCreate(GLFWwindow* handle) {
 void tung_RendererDestroy(tung_Renderer* renderer) {
     if (!renderer) return;
 
-    tung_ShaderDestroy(&renderer->defaultShader);
+    // tung_ShaderDestroy(&renderer->defaultShader);
     LOG_INFO("renderer destroyed");
 
     free(renderer);
@@ -40,16 +40,16 @@ void tung_RendererDestroy(tung_Renderer* renderer) {
 void tung_RendererLoadBasicShader(tung_Renderer* renderer) {
     if (!renderer) return;
 
-    renderer->defaultShader =
-        tung_ShaderCreate(tung_ShaderBasicVertex, tung_ShaderBasicFragment);
+    // renderer->defaultShader =
+    //     tung_ShaderCreate(tung_ShaderBasicVertex, tung_ShaderBasicFragment);
 
-    if (renderer->defaultShader.success) {
-        LOG_INFO("loaded default shader");
-    }
+    // if (renderer->defaultShader.success) {
+    //     LOG_INFO("loaded default shader");
+    // }
 }
 
 void tung_RendererBindBasicShader(tung_Window* window) {
     if (!window) return;
 
-    tung_ShaderUse(&tung_WindowGetRenderer(window)->defaultShader);
+    // tung_ShaderUse(&tung_WindowGetRenderer(window)->defaultShader);
 }

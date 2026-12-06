@@ -16,8 +16,8 @@ tung_VertexBuffer tung_VertexBufferCreate(GLsizeiptr size, GLvoid* data,
 void tung_VertexBufferDestroy(tung_VertexBuffer* vbo) {
     if (!vbo) return;
 
-    tung_VertexBufferUnbind();
     glDeleteBuffers(1, &vbo->id);
+    // tung_VertexBufferUnbind();
     *vbo = (tung_VertexBuffer){0};
 }
 

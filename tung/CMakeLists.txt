@@ -4,7 +4,12 @@ file(GLOB_RECURSE "C_SOURCES" src/*.c src/*.h include/*.h)
 
 set(GLFW_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/glfw")
 set(GLFW_LIB "${GLFW_DIR}/lib/glfw3.lib")
-set(GLAD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/glad")
+
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+  set(GLAD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/glad/debug")
+else()
+  set(GLAD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/glad/release")
+endif()
 
 message("GLFW_DIR: ${GLFW_DIR}")
 message("GLFW_LIB: ${GLFW_LIB}")

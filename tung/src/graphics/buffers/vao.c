@@ -12,8 +12,8 @@ tung_VertexArray tung_VertexArrayCreate() {
 void tung_VertexArrayDestroy(tung_VertexArray* vao) {
     if (!vao) return;
 
-    tung_VertexArrayUnbind();
     glDeleteVertexArrays(1, &vao->id);
+    // tung_VertexArrayUnbind();
     *vao = (tung_VertexArray){0};
 }
 

@@ -1,4 +1,4 @@
-#include "shader.h"
+#include "tung/graphics/shader.h"
 #include <glad/glad.h>
 #include "log.h"
 
@@ -23,8 +23,8 @@ string tung_ShaderBasicFragment =
 tung_Shader tung_ShaderCreate(string const vertex, string const fragment) {
     tung_Shader shader = {0};
 
-    shader.fragmentId = tung_ShaderCompile(fragment, TUNG_SHADER_FRAGMENT);
     shader.vertexId = tung_ShaderCompile(vertex, TUNG_SHADER_VERTEX);
+    shader.fragmentId = tung_ShaderCompile(fragment, TUNG_SHADER_FRAGMENT);
 
     shader.programId = glCreateProgram();
     glAttachShader(shader.programId, shader.vertexId);

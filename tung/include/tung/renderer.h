@@ -12,7 +12,4 @@ typedef struct GLFWwindow    GLFWwindow;
 tung_Renderer* tung_RendererCreate(GLFWwindow* handle);
 void           tung_RendererDestroy(tung_Renderer* renderer);
 
-void tung_RendererLoadBasicShader(tung_Renderer* renderer);
-void tung_RendererBindBasicShader(tung_Window* renderer);
-
 #endif  // !TUNGL_RENDERER_H
