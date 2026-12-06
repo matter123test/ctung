@@ -18,8 +18,8 @@ target_sources(${PROJECT_NAME} PRIVATE
 )
 
 target_include_directories(${PROJECT_NAME}
-  PUBLIC include
-  PRIVATE src "${GLFW_DIR}/include" "${GLAD_DIR}/include"
+  PUBLIC include "${GLAD_DIR}/include"
+  PRIVATE src "${GLFW_DIR}/include"
 )
 
 target_link_directories(

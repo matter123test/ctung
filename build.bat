@@ -28,4 +28,11 @@ cmake --preset %CONFIG%
 set BUILD_DIR=build/%CONFIG%
 cmake --build %BUILD_DIR% --parallel
 
-echo build complete!
+set "RETURN_CODE=%ERRORLEVEL%"
+
+if not %RETURN_CODE%==0 (
+    echo build complete with errors!
+    exit
+)
+
+echo build complete without errors!

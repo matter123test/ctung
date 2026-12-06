@@ -11,6 +11,12 @@ if "%~1"=="debug" (
     exit
 )
 
+call build.bat %CONFIG%
+
+if not %RETURN_CODE%==0 (
+    exit
+)
+
 set "NAME=sandbox/tung_sandbox.exe"
 set "PATH=build/%CONFIG%/%NAME%"
 

@@ -7,6 +7,8 @@ typedef short          i16;
 typedef unsigned short u16;
 typedef char           i8;
 typedef unsigned char  u8;
+typedef float          f32;
+typedef double         f64;
 
 #define true  1
 #define false 0
@@ -21,6 +23,8 @@ typedef SSIZE_T isize;
 #else
 #include <sys/types.h>
 typedef ssize_t isize;
-#endif // !_WIN32
+#endif  // !_WIN32
 
-#endif // !TUNG_DEFINES_H
+typedef const i8* string;
+
+#endif  // !TUNG_DEFINES_H
