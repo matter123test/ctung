@@ -31,6 +31,6 @@ target_link_directories(
   ${PROJECT_NAME} PRIVATE GLFW_LIB
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE ${GLFW_LIB})
+target_link_libraries(${PROJECT_NAME} PRIVATE ${GLFW_LIB} mtb)
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE GLFW_INCLUDE_NONE)

@@ -5,18 +5,21 @@
 #include <string.h>
 #include "events/handler.h"
 #include "log.h"
+#include "mtb/list.h"
 #include "tung/defines.h"
+#include "tung/events/event.h"
 #include "tung/renderer.h"
 
-typedef struct tung_Window {
-    bool        isOpen;
-    u32         width;
-    u32         height;
-    const i8*   title;
-    GLFWwindow* handle;
+// typedef struct tung_Window {
+//     bool        isOpen;
+//     u32         width;
+//     u32         height;
+//     const i8*   title;
+//     GLFWwindow* handle;
 
-    tung_Renderer* renderer;
-} tung_Window;
+//     tung_Renderer*    renderer;
+//     tung_EventHandler eventHandler;
+// } tung_Window;
 
 tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
     if (!glfwInit()) {
@@ -46,12 +49,7 @@ tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
 
     window->isOpen = true;
     window->renderer = tung_RendererCreate(window->handle);
-
-    // register callbacks
-    glfwSetWindowCloseCallback(window->handle, tung_Callback_WindowClose);
-    glfwSetKeyCallback(window->handle, tung_Callback_Key);
-    glfwSetWindowPosCallback(window->handle, tung_Callback_WindowPos);
-    glfwSetFramebufferSizeCallback(window->handle, tung_Callback_FramebufferSize);
+    window->eventHandler = tung_EventHandlerCreate(window);
 
     return window;
 }
@@ -59,6 +57,7 @@ tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
 void tung_WindowDestroy(tung_Window* window) {
     if (!window) return;
 
+    tung_EventHandlerDestroy(window->eventHandler);
     tung_RendererDestroy(window->renderer);
 
     glfwDestroyWindow(window->handle);
@@ -90,4 +89,20 @@ tung_Renderer* tung_WindowGetRenderer(tung_Window* window) {
     }
 
     return NULL;
+}
+
+bool tung_WindowPollEvent(tung_Window* window, tung_Event* event) {
+    if (!window) return false;
+
+    // window->eventHandler->eventsList
+    mtb_List* events = &window->eventHandler->eventsList;
+
+    if (events->length > 0) {
+        i32 front = events->length - 1;
+        *event = *mtb_ListGet(events, front, tung_Event);
+        mtb_ListPop(events);
+        return true;
+    }
+
+    return false;
 }

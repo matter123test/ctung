@@ -7,8 +7,6 @@
 typedef struct tung_Renderer tung_Renderer;
 typedef struct GLFWwindow    GLFWwindow;
 
-#include "tung/window.h"
-
 tung_Renderer* tung_RendererCreate(GLFWwindow* handle);
 void           tung_RendererDestroy(tung_Renderer* renderer);
 
