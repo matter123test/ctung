@@ -1,4 +1,4 @@
-#include "keyboard.h"
+#include "tung/events/keyboard.h"
 #include <GLFW/glfw3.h>
 
 #define DEFINE_KEY(name)  \
@@ -14,7 +14,7 @@ tung_Key tung_GLFWKeyToKey(int glfwKey) {
         DEFINE_KEY(T);
         DEFINE_KEY(Y);
 
-    default:
-        return TUNG_KEY_NONE;
+        default:
+            return TUNG_KEY_NONE;
     }
 }

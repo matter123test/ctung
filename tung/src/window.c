@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include "log.h"
 #include "tung/defines.h"
+#include "tung/events/handler.h"
+#include "tung/events/list.h"
 #include "tung/renderer.h"
 
 tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
@@ -34,6 +36,7 @@ tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
 
     window->isOpen = true;
     window->renderer = tung_RendererCreate(window->handle);
+    window->eventHandler = tung_EventHandlerCreate(window);
 
     return window;
 }
@@ -41,6 +44,7 @@ tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
 void tung_WindowDestroy(tung_Window* window) {
     if (!window) return;
 
+    tung_EventHandlerDestroy(window->eventHandler);
     tung_RendererDestroy(window->renderer);
 
     glfwDestroyWindow(window->handle);
@@ -64,4 +68,16 @@ void tung_WindowPollEvents(tung_Window* window) {
 
 void tung_WindowSwapBuffers(tung_Window* window) {
     glfwSwapBuffers(window->handle);
+}
+
+bool tung_WindowPollEvent(tung_Window* window, tung_Event* event) {
+    if (!window || !event) return false;
+
+    if (window->eventHandler->events.length > 0) {
+        *event = *tung_EventListFront(&window->eventHandler->events);
+        tung_EventListPopFront(&window->eventHandler->events);
+        return true;
+    }
+
+    return false;
 }

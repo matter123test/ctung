@@ -2,25 +2,24 @@
 #define TUNG_EVENT_HANDLE
 
 #include "tung/defines.h"
+#include "tung/events/keyboard.h"
 
+// window events won't work because glfw doesn't
+// poll immediately window events so no EVENT_WINDOW_RESIZE
 typedef enum tung_EventType {
     TUNG_EVENT_NONE = 0,
-    TUNG_EVENT_WINDOW_CLOSE,
-    TUNG_EVENT_WINDOW_POS,
-    TUNG_EVENT_KEY,
-    TUNG_EVENT_FRAMEBUFFER_SIZE,
+    TUNG_EVENT_KEY_PRESS,
+    TUNG_EVENT_KEY_RELEASE,
     TUNG_EVENT_MOUSE_POS,
 } tung_EventType;
 
-typedef struct tung_EventWindowPos {
-    i32 x;
-    i32 y;
-} tung_EventWindowPos;
+typedef struct tung_EventKeyPress {
+    tung_Key key;
+} tung_EventKeyPress;
 
-typedef struct tung_EventFramebufferSize {
-    i32 width;
-    i32 height;
-} tung_EventFramebufferSize;
+typedef struct tung_EventKeyRelease {
+    tung_Key key;
+} tung_EventKeyRelease;
 
 typedef struct tung_EventMousePos {
     f64 x;
@@ -30,9 +29,9 @@ typedef struct tung_EventMousePos {
 typedef struct tung_Event {
     tung_EventType type;
     union {
-        tung_EventWindowPos       windowPos;
-        tung_EventFramebufferSize framebufferSize;
-        tung_EventMousePos        mousePos;
+        tung_EventKeyPress   keyPress;
+        tung_EventKeyRelease keyRelease;
+        tung_EventMousePos   mousePos;
     };
 } tung_Event;
 

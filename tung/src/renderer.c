@@ -3,13 +3,9 @@
 #include <glad/glad.h>
 #include <stdlib.h>
 #include <string.h>
-#include "tung/graphics/shader.h"
 #include "log.h"
+#include "tung/graphics/shader.h"
 #include "tung/window.h"
-
-typedef struct tung_Renderer {
-    // tung_Shader defaultShader;
-} tung_Renderer;
 
 tung_Renderer* tung_RendererCreate(GLFWwindow* handle) {
     tung_Renderer* renderer = malloc(sizeof(tung_Renderer));
@@ -35,6 +31,15 @@ void tung_RendererDestroy(tung_Renderer* renderer) {
     LOG_INFO("renderer destroyed");
 
     free(renderer);
+}
+
+void tung_RendererResizeViewport(tung_Renderer* renderer, i32 width, i32 height) {
+    if (!renderer) return;
+
+    glViewport(0, 0, width, height);
+
+    renderer->width = width;
+    renderer->height = height;
 }
 
 void tung_RendererLoadBasicShader(tung_Renderer* renderer) {

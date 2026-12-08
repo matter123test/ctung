@@ -1,4 +1,6 @@
+#include <stdio.h>
 #include "tung/events/event.h"
+#include "tung/events/handler.h"
 #include "tung/graphics/buffers/vao.h"
 #include "tung/graphics/buffers/vbo.h"
 #include "tung/graphics/shader.h"
@@ -27,8 +29,19 @@ int main() {
     tung_Shader shader = tung_ShaderCreate(tung_ShaderBasicColoredVertex, tung_ShaderBasicColoredFragment);
 
     tung_Event event;
-
     while (tung_WindowIsOpen(window)) {
+        // event handling
+        while (tung_WindowPollEvent(window, &event)) {
+            switch (event.type) {
+                case TUNG_EVENT_MOUSE_POS:
+                    printf("x: %f y: %f\n", event.mousePos.x, event.mousePos.x);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
         // update
 
         // draw

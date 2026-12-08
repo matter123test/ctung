@@ -42,6 +42,5 @@ int main() {
     MTB_TEST("i8", sizeof(char) == 1);
 
     MTB_TEST_CLOSE();
-
-    return 0;
+    MTB_TEST_RETURN_CODE();
 }

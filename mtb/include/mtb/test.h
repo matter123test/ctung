@@ -39,6 +39,8 @@ void mtb_TestPrintResults();
         mtb_TestContextDestroy(); \
     } while (0)
 
+#define MTB_TEST_RETURN_CODE() return _mtb_TestContext.successCount == _mtb_TestContext.totalCount ? 0 : 1
+
 #define MTB_TEST_HEADER(NAME)          \
     do {                               \
         mtb_TestContextAdd((mtb_Test){ \
