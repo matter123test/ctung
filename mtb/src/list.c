@@ -6,7 +6,7 @@ mtb_List mtb_ListCreate(size_t capacity, size_t item_size) {
     mtb_List list = {0};
 
     list.length = 0;
-    list.capacity = capacity == 0 ? MTB_LIST_CAPACITY : capacity * 2;
+    list.capacity = capacity == 0 ? MTB_LIST_CAPACITY : capacity;
     list.item_size = item_size;
     list.data = calloc(list.capacity, list.item_size);
 
