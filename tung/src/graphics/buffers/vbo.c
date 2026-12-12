@@ -1,7 +1,6 @@
 #include "tung/graphics/buffers/vbo.h"
 
-tung_VertexBuffer tung_VertexBufferCreate(GLsizeiptr size, GLvoid* data,
-                                          GLenum usage) {
+tung_VertexBuffer tung_VertexBufferCreate(GLsizeiptr size, GLvoid* data, GLenum usage) {
     tung_VertexBuffer vbo = {0};
     vbo.size = size;
     vbo.data = data;
