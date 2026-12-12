@@ -26,5 +26,8 @@ bool tung_WindowIsOpen(tung_Window* window);
 void tung_WindowPollEvents(tung_Window* window);
 void tung_WindowSwapBuffers(tung_Window* window);
 bool tung_WindowPollEvent(tung_Window* window, tung_Event* event);
+void tung_WindowClose(tung_Window* window);
+
+void tung_WindowMoveCenter(tung_Window* window);
 
 #endif  // !TUNG_WINDOW_H

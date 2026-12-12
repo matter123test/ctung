@@ -34,8 +34,8 @@ static GLsizeiptr tung_GLenumSize(GLenum type) {
         case GL_INT:
             return 4;
 
-        case GL_BYTE:
         case GL_UNSIGNED_BYTE:
+        case GL_BYTE:
             return 4;
 
         case GL_FLOAT:

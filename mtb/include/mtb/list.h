@@ -1,7 +1,8 @@
 #ifndef MTB_LIST_H
 #define MTB_LIST_H
 
-#include "mtb.h"
+#include <stddef.h>
+#include "defines.h"
 
 typedef struct mtb_List {
     size_t length;

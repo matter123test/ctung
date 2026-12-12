@@ -1,8 +1,8 @@
 #ifndef MTB_TEST_H
 #define MTB_TEST_H
 
+#include "defines.h"
 #include "mtb/list.h"
-#include "mtb/mtb.h"
 
 typedef enum mtb_TestType {
     MTB_TEST = 0,

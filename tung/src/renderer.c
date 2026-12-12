@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "log.h"
-#include "tung/graphics/shader.h"
 #include "tung/window.h"
 
 tung_Renderer* tung_RendererCreate(GLFWwindow* handle) {

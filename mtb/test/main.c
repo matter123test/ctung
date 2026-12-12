@@ -1,7 +1,21 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "mtb/file.h"
 #include "mtb/list.h"
 #include "mtb/test.h"
 
 int main() {
+    char* vertexShaderSource = mtb_getFileText("C:/Users/dust/Desktop/ctung/tung/resources/shaders/vertex.glsl");
+    char* fragmentShaderSource = mtb_getFileText("C:/Users/dust/Desktop/ctung/tung/resources/shaders/fragment.glsl");
+
+    if (vertexShaderSource) printf("%s\n", vertexShaderSource);
+    if (fragmentShaderSource) printf("%s\n", fragmentShaderSource);
+
+    free(vertexShaderSource);
+    free(fragmentShaderSource);
+
+    return 0;
+
     MTB_TEST_INIT();
 
     // TODO: fix spacing when printing out names

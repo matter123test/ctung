@@ -1,6 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include "mtb/file.h"
 #include "tung/events/event.h"
-#include "tung/events/handler.h"
+#include "tung/events/keyboard.h"
 #include "tung/graphics/buffers/vao.h"
 #include "tung/graphics/buffers/vbo.h"
 #include "tung/graphics/shader.h"
@@ -14,6 +16,8 @@ typedef struct vertex {
 int main() {
     tung_Window* window = tung_WindowCreate("test", 500, 500);
 
+    tung_WindowMoveCenter(window);
+
     vertex vertices[3] = {
         (vertex){-0.5f, -0.5f, 0.0f, 1.0, 0.0, 0.0},
         (vertex){0.5f, -0.5f, 0.0f, 0.0, 1.0, 0.0},
@@ -26,7 +30,16 @@ int main() {
     tung_VertexBufferAddAttribute(&vbo, 0, 3, GL_FLOAT, false, sizeof(vertex));
     tung_VertexBufferAddAttribute(&vbo, 1, 3, GL_UNSIGNED_BYTE, false, sizeof(vertex));
 
-    tung_Shader shader = tung_ShaderCreate(tung_ShaderBasicColoredVertex, tung_ShaderBasicColoredFragment);
+    tung_VertexArrayUnbind();
+    tung_VertexBufferUnbind();
+
+    char* vertexShaderSource = mtb_getFileText("tung/resources/shaders/vertex.glsl");
+    char* fragmentShaderSource = mtb_getFileText("tung/resources/shaders/fragment.glsl");
+
+    tung_Shader shader = tung_ShaderCreate(vertexShaderSource, fragmentShaderSource);
+
+    if (vertexShaderSource) free(vertexShaderSource);
+    if (fragmentShaderSource) free(fragmentShaderSource);
 
     tung_Event event;
     while (tung_WindowIsOpen(window)) {
@@ -34,7 +47,17 @@ int main() {
         while (tung_WindowPollEvent(window, &event)) {
             switch (event.type) {
                 case TUNG_EVENT_MOUSE_POS:
-                    printf("x: %f y: %f\n", event.mousePos.x, event.mousePos.x);
+                    // printf("x: %f y: %f\n", event.mousePos.x, event.mousePos.x);
+                    break;
+
+                case TUNG_EVENT_KEY_PRESS:
+                    printf("press code: %i\n", event.keyPress.key);
+                    if (event.keyPress.key == TUNG_KEY_ESCAPE)
+                        tung_WindowClose(window);
+                    break;
+
+                case TUNG_EVENT_KEY_RELEASE:
+                    printf("release code: %i\n", event.keyPress.key);
                     break;
 
                 default:

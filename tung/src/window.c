@@ -81,3 +81,22 @@ bool tung_WindowPollEvent(tung_Window* window, tung_Event* event) {
 
     return false;
 }
+
+void tung_WindowClose(tung_Window* window) {
+    if (!window) return;
+
+    window->isOpen = false;
+}
+
+void tung_WindowMoveCenter(tung_Window* window) {
+    if (!window) return;
+
+    GLFWmonitor* mon = glfwGetPrimaryMonitor();
+    int          width, height;
+    glfwGetMonitorWorkarea(mon, 0, 0, &width, &height);
+
+    int midX = width / 2 - window->width / 2;
+    int midY = height / 2 - window->height / 2;
+
+    glfwSetWindowPos(window->handle, midX, midY);
+}

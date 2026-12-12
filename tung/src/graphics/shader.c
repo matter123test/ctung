@@ -41,6 +41,11 @@ string tung_ShaderBasicColoredFragment =
     "}";
 
 tung_Shader tung_ShaderCreate(string const vertex, string const fragment) {
+    if (!vertex || !fragment) {
+        LOG_ERR("failed to create shader\n");
+        return (tung_Shader){0};
+    };
+
     tung_Shader shader = {0};
 
     shader.vertexId = tung_ShaderCompile(vertex, TUNG_SHADER_VERTEX);

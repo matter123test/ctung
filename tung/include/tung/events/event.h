@@ -11,6 +11,10 @@ typedef enum tung_EventType {
     TUNG_EVENT_KEY_PRESS,
     TUNG_EVENT_KEY_RELEASE,
     TUNG_EVENT_MOUSE_POS,
+
+    // implement
+    TUNG_EVENT_MOUSE_PRESS,
+    TUNG_EVENT_MOUSE_RELEASE
 } tung_EventType;
 
 typedef struct tung_EventKeyPress {

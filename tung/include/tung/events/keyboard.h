@@ -3,6 +3,7 @@
 
 typedef enum tung_Key {
     TUNG_KEY_NONE,
+    TUNG_KEY_ESCAPE,
     TUNG_KEY_Q,
     TUNG_KEY_W,
     TUNG_KEY_E,
