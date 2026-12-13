@@ -18,6 +18,10 @@ tung_Window* tung_WindowCreate(const i8* title, u32 width, u32 height) {
     tung_Window* window = malloc(sizeof(tung_Window));
     *window = (tung_Window){0};
 
+    // Center window
+    glfwWindowHint(GLFW_POSITION_X, 1920 / 2 - 500 / 2);
+    glfwWindowHint(GLFW_POSITION_Y, 1080 / 2 - 500 / 2);
+
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, TUNGL_RENDERER_GL_VERSION_MAJOR);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, TUNGL_RENDERER_GL_VERSION_MINOR);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
