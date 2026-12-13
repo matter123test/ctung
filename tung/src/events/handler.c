@@ -69,7 +69,7 @@ void tung_Callback_Key(GLFWwindow* handle, int key, int scancode, int action, in
     tung_Key   tKey = tung_GLFWKeyToKey(key);
     tung_Event event;
 
-    switch (key) {
+    switch (action) {
         case GLFW_PRESS:
             event.type = TUNG_EVENT_KEY_PRESS;
             event.keyPress = (tung_EventKeyPress){.key = tKey};
