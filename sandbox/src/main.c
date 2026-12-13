@@ -17,8 +17,6 @@ typedef struct vertex {
 int main() {
     tung_Window* window = tung_WindowCreate("test", 500, 500);
 
-    tung_WindowMoveCenter(window);
-
     // triangle vertices
     // vertex vertices[3] = {
     //     (vertex){-0.5f, -0.5f, 0.0f, 1.0, 0.0, 0.0},
@@ -74,7 +72,7 @@ int main() {
                     break;
 
                 case TUNG_EVENT_KEY_RELEASE:
-                    printf("release code: %i\n", event.keyPress.key);
+                    printf("release code: %i\n", event.keyRelease.key);
                     break;
 
                 default:

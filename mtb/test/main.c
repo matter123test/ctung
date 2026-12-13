@@ -5,17 +5,6 @@
 #include "mtb/test.h"
 
 int main() {
-    char* vertexShaderSource = mtb_getFileText("C:/Users/dust/Desktop/ctung/tung/resources/shaders/vertex.glsl");
-    char* fragmentShaderSource = mtb_getFileText("C:/Users/dust/Desktop/ctung/tung/resources/shaders/fragment.glsl");
-
-    if (vertexShaderSource) printf("%s\n", vertexShaderSource);
-    if (fragmentShaderSource) printf("%s\n", fragmentShaderSource);
-
-    free(vertexShaderSource);
-    free(fragmentShaderSource);
-
-    return 0;
-
     MTB_TEST_INIT();
 
     // TODO: fix spacing when printing out names
@@ -55,6 +44,18 @@ int main() {
     MTB_TEST("i16", sizeof(short) == 2);
     MTB_TEST("i8", sizeof(char) == 1);
 
+    MTB_TEST_HEADER("FILE");
+
+    char* vertexShaderSource = mtb_getFileText("tung/resources/shaders/vertex.glsl");
+    char* fragmentShaderSource = mtb_getFileText("tung/resources/shaders/fragment.glsl");
+
+    MTB_TEST("read", vertexShaderSource != NULL);
+    MTB_TEST("read", fragmentShaderSource != NULL);
+
+    free(vertexShaderSource);
+    free(fragmentShaderSource);
+
     MTB_TEST_CLOSE();
+
     MTB_TEST_RETURN_CODE();
 }

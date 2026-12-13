@@ -6,7 +6,7 @@
 #include "vertex.h"
 
 typedef struct tung_Mesh {
-    tung_Vertex*     vertices;
+    tung_Vertex*      vertices;
     u32               vertexCount;
     tung_VertexArray  vao;
     tung_VertexBuffer vbo;

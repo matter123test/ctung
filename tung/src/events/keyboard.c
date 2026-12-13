@@ -14,6 +14,7 @@ tung_Key tung_GLFWKeyToKey(int glfwKey) {
         TUNG_DEFINE_KEY(R);
         TUNG_DEFINE_KEY(T);
         TUNG_DEFINE_KEY(Y);
+        TUNG_DEFINE_KEY(SPACE);
 
         default:
             return TUNG_KEY_NONE;

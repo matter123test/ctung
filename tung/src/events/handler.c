@@ -22,6 +22,8 @@ tung_EventHandler* tung_EventHandlerCreate(tung_Window* window) {
     glfwSetKeyCallback(window->handle, tung_Callback_Key);
     glfwSetWindowPosCallback(window->handle, tung_Callback_WindowPos);
 
+    handle->currentKeysFrame = handle->keysFrameA;  // swap chain
+
     LOG_INFO("created event handler");
 
     return handle;
@@ -36,6 +38,25 @@ void tung_EventHandlerDestroy(tung_EventHandler* handle) {
     LOG_INFO("destroyed event handler");
 }
 
+void tung_EventHandlerSetKeyPressed(tung_EventHandler* handle, tung_Key key) {
+    if (!handle) return;
+    handle->currentKeysFrame[key] = true;
+}
+
+void tung_EventHandlerSetKeyReleased(tung_EventHandler* handle, tung_Key key) {
+    if (!handle) return;
+    handle->currentKeysFrame[key] = false;
+}
+
+void tung_EventHandlerSwapKeyFrames(tung_EventHandler* handle) {
+    if (!handle) return;
+
+    if (handle->currentKeysFrame == handle->keysFrameA)
+        handle->currentKeysFrame = handle->keysFrameB;
+    else
+        handle->currentKeysFrame = handle->keysFrameA;
+}
+
 void tung_Callback_WindowClose(GLFWwindow* handle) {
     if (!handle) return;
 
@@ -45,14 +66,26 @@ void tung_Callback_WindowClose(GLFWwindow* handle) {
 void tung_Callback_Key(GLFWwindow* handle, int key, int scancode, int action, int mods) {
     tung_Window* window = TUNG_GET_WINDOW(handle);
 
+    tung_Key   tKey = tung_GLFWKeyToKey(key);
     tung_Event event;
 
-    if (action == GLFW_PRESS) {
-        event.type = TUNG_EVENT_KEY_PRESS;
-        event.keyPress = (tung_EventKeyPress){.key = tung_GLFWKeyToKey(key)};
-    } else if (action == GLFW_RELEASE) {
-        event.type = TUNG_EVENT_KEY_RELEASE;
-        event.keyRelease = (tung_EventKeyRelease){.key = tung_GLFWKeyToKey(key)};
+    switch (key) {
+        case GLFW_PRESS:
+            event.type = TUNG_EVENT_KEY_PRESS;
+            event.keyPress = (tung_EventKeyPress){.key = tKey};
+            tung_EventHandlerSetKeyPressed(window->eventHandler, tKey);
+
+            break;
+
+        case GLFW_RELEASE:
+            event.type = TUNG_EVENT_KEY_RELEASE;
+            event.keyRelease = (tung_EventKeyRelease){.key = tKey};
+            tung_EventHandlerSetKeyReleased(window->eventHandler, tKey);
+
+            break;
+
+        default:
+            break;
     }
 
     tung_EventListPush(&window->eventHandler->events, &event);
