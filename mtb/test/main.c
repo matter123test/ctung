@@ -46,8 +46,8 @@ int main() {
 
     MTB_TEST_HEADER("FILE");
 
-    char* vertexShaderSource = mtb_getFileText("tung/resources/shaders/vertex.glsl");
-    char* fragmentShaderSource = mtb_getFileText("tung/resources/shaders/fragment.glsl");
+    char* vertexShaderSource = mtb_getFileText("tung/resources/shaders/basic/vcolors.glsl");
+    char* fragmentShaderSource = mtb_getFileText("tung/resources/shaders/basic/fcolors.glsl");
 
     MTB_TEST("read", vertexShaderSource != NULL);
     MTB_TEST("read", fragmentShaderSource != NULL);

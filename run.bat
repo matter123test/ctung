@@ -6,8 +6,16 @@ if "%~1"=="debug" (
     set "CONFIG=debug"
 ) else if "%~1"=="release" (
     set "CONFIG=release"
+) else if "%~1"=="test" (
+    call scripts/test.bat
+    exit
+) else if "%~1"=="examples" (
+    set "EXAMPLE_NAME=%~2"
+    call build.bat debug
+    call scripts/examples.bat
+    exit
 ) else (
-    echo usage: %~xn0 debug^|release
+    echo usage: %~xn0 debug^|release|test|examples
     exit
 )
 

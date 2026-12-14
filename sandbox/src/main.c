@@ -10,12 +10,12 @@
 #include "tung/window.h"
 
 typedef struct vertex {
-    f32 x, y, z;
-    u8  r, g, b;
+    f32 x, y, z;  // 12 bytes
+    f32 ux, uy;   // 12 bytes
 } vertex;
 
 int main() {
-    tung_Window* window = tung_WindowCreate("test", 500, 500);
+    tung_Window* window = tung_WindowCreate("quad", 500, 500);
 
     // triangle vertices
     // vertex vertices[3] = {
@@ -26,10 +26,10 @@ int main() {
 
     // quad vertices
     vertex vertices[4] = {
-        (vertex){0.5f, 0.5f, 0.0f, 1.0, 0.0, 0.0},    // top right
-        (vertex){0.5f, -0.5f, 0.0f, 0.0, 1.0, 0.0},   // bottom right
-        (vertex){-0.5f, -0.5f, 0.0f, 0.0, 0.0, 1.0},  // bottom left
-        (vertex){-0.5f, 0.5f, 0.0f, 1.0, 1.0, 0.0}    // top left
+        (vertex){0.5f, 0.5f, 0.0f, 1.0, 0.0, 0.0, 1.0, 1.0},    // top right
+        (vertex){0.5f, -0.5f, 0.0f, 0.0, 1.0, 0.0, 1.0, 0.0},   // bottom right
+        (vertex){-0.5f, -0.5f, 0.0f, 0.0, 0.0, 1.0, 0.0, 0.0},  // bottom left
+        (vertex){-0.5f, 0.5f, 0.0f, 1.0, 1.0, 0.0, 0.0, 1.0}    // top left
     };
 
     u32 indices[6] = {
@@ -42,14 +42,14 @@ int main() {
     tung_ElementBuffer ebo = tung_ElementBufferCreate(6, indices, GL_STATIC_DRAW);
 
     tung_VertexBufferAddAttribute(&vbo, 0, 3, GL_FLOAT, false, sizeof(vertex));
-    tung_VertexBufferAddAttribute(&vbo, 1, 3, GL_UNSIGNED_BYTE, false, sizeof(vertex));
+    tung_VertexBufferAddAttribute(&vbo, 1, 2, GL_FLOAT, false, sizeof(vertex));
 
     tung_VertexArrayUnbind();
     tung_VertexBufferUnbind();
     tung_ElementBufferUnbind();
 
-    char* vertexShaderSource = mtb_getFileText("tung/resources/shaders/vertex.glsl");
-    char* fragmentShaderSource = mtb_getFileText("tung/resources/shaders/fragment.glsl");
+    char* vertexShaderSource = mtb_getFileText("tung/resources/shaders/basic/vuv.glsl");
+    char* fragmentShaderSource = mtb_getFileText("tung/resources/shaders/basic/fuv.glsl");
 
     tung_Shader shader = tung_ShaderCreate(vertexShaderSource, fragmentShaderSource);
 
